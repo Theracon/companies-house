@@ -1,12 +1,10 @@
 import {
   Box,
   Container,
-  Flex,
   Heading,
   Image,
   Link,
   ListItem,
-  Spacer,
   Tag,
   Text,
   UnorderedList,
@@ -105,47 +103,51 @@ const Page = () => {
               🔍 Step 2 – Design an Intuitive Filter Experience
             </Heading>
             <Text fontSize="sm" color="gray.500" mb={4}>
-              Our current filtering system creates too much friction for users. We need a more intuitive and user-friendly approach that makes filtering feel natural and effortless. Think about how users naturally search and filter in modern applications - they often start with a simple search and then refine their results.
+              Our current filtering system creates too much friction for users.
+              We need a more intuitive and user-friendly approach that makes
+              filtering feel natural and effortless. Think about how users
+              naturally search and filter in modern applications - they often
+              start with a simple search and then refine their results.
             </Text>
             <Text fontSize="sm" color="gray.500" mb={4}>
-              For this prototype, focus on creating a seamless filtering experience that feels natural to use. Consider implementing a unified search experience where users can:
+              For this prototype, focus on creating a seamless filtering
+              experience that feels natural to use. Consider implementing a
+              unified search experience where users can:
             </Text>
             <UnorderedList fontSize="sm" color="gray.500">
               <ListItem>
-                Start with a smart search that understands company names, domains, and other attributes
+                Start with a smart search that understands company names,
+                domains, and other attributes
               </ListItem>
               <ListItem>
-                Easily refine results through intuitive UI patterns (like chips, tags, or quick filters)
+                Easily refine results through intuitive UI patterns (like chips,
+                tags, or quick filters)
               </ListItem>
               <ListItem>
-                See their active filters clearly and be able to modify or remove them effortlessly
+                See their active filters clearly and be able to modify or remove
+                them effortlessly
               </ListItem>
             </UnorderedList>
             <Text fontSize="sm" color="gray.500" mt={4} mb={4}>
-              The following filters should be available, but think creatively about how to make them accessible without overwhelming the user:
+              The following filters should be available, but think creatively
+              about how to make them accessible without overwhelming the user:
             </Text>
             <UnorderedList fontSize="sm" color="gray.500">
-              <ListItem>
-                Company name and domain search
-              </ListItem>
-              <ListItem>
-                Rank (numeric comparison)
-              </ListItem>
+              <ListItem>Company name and domain search</ListItem>
+              <ListItem>Rank (numeric comparison)</ListItem>
               <ListItem>
                 Growth stage (seed, growing, late, exit, early)
               </ListItem>
-              <ListItem>
-                Customer focus (b2b, b2c, b2b_b2c, b2c_b2b)
-              </ListItem>
-              <ListItem>
-                Last funding amount (USD)
-              </ListItem>
+              <ListItem>Customer focus (b2b, b2c, b2b_b2c, b2c_b2b)</ListItem>
+              <ListItem>Last funding amount (USD)</ListItem>
               <ListItem>
                 Last funding type (Angel, Convertible Note, etc.)
               </ListItem>
             </UnorderedList>
             <Text fontSize="sm" color="gray.500" mt={4}>
-              Remember: The goal is not to implement every possible filter combination, but to create an intuitive and delightful filtering experience that users will actually want to use.
+              Remember: The goal is not to implement every possible filter
+              combination, but to create an intuitive and delightful filtering
+              experience that users will actually want to use.
             </Text>
           </Box>
 

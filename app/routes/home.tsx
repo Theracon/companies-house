@@ -55,9 +55,19 @@ export default function Home() {
           variant="outline"
           rightIcon={<HiArrowRight />}
           as={Link}
-          to="/test"
+          to="/companies"
+          colorScheme="brand"
+          size="lg"
         >
-          Get Started
+          View Companies
+        </Button>
+        <Button
+          variant="ghost"
+          as={Link}
+          to="/test"
+          ml={3}
+        >
+          Test Brief
         </Button>
       </Box>
     </Center>
