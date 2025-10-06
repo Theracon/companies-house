@@ -43,7 +43,9 @@ function parseQueryParams(request: Request): QueryParams {
   // Helper to get number value
   const getNumber = (key: string): number | undefined => {
     const value = params.get(key);
-    return value ? parseInt(value, 10) : undefined;
+    if (value === null || value === '') return undefined;
+    const num = parseInt(value, 10);
+    return isNaN(num) ? undefined : num;
   };
 
   // Helper to get string value
@@ -51,6 +53,10 @@ function parseQueryParams(request: Request): QueryParams {
     const value = params.get(key);
     return value || undefined;
   };
+
+  // Get raw page and limit values for validation
+  const rawPage = getNumber('page');
+  const rawLimit = getNumber('limit');
 
   return {
     // Text search
@@ -75,9 +81,9 @@ function parseQueryParams(request: Request): QueryParams {
     sort: (getString('sort') as any) || 'rank',
     order: (getString('order') as any) || 'desc',
 
-    // Pagination
-    page: getNumber('page') || 1,
-    limit: Math.min(getNumber('limit') || 20, 100), // Max 100 items per page
+    // Pagination (preserve raw values if provided, otherwise use defaults)
+    page: rawPage !== undefined ? rawPage : 1,
+    limit: rawLimit !== undefined ? rawLimit : 20,
   };
 }
 
@@ -92,7 +98,7 @@ export async function loader({ request }: Route.LoaderArgs) {
     const params = parseQueryParams(request);
 
     // Validate pagination parameters
-    if (params.page && params.page < 1) {
+    if (params.page !== undefined && params.page < 1) {
       return Response.json(
         {
           error: {
@@ -104,7 +110,7 @@ export async function loader({ request }: Route.LoaderArgs) {
       );
     }
 
-    if (params.limit && (params.limit < 1 || params.limit > 100)) {
+    if (params.limit !== undefined && (params.limit < 1 || params.limit > 100)) {
       return Response.json(
         {
           error: {
